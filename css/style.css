@@ -54,30 +54,65 @@ a { text-decoration: none; color: inherit; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
 /* ===========================
-   LOADER
+   VINHETA DE ABERTURA (5s)
 =========================== */
 .loader {
-  position: fixed; inset: 0; z-index: 9999;
-  background: var(--dark);
-  display: flex; align-items: center; justify-content: center;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer;
+  container-type: size;
+  background: radial-gradient(ellipse 70% 80% at 50% 45%, #0c2a1e 0%, #06170f 55%, #030d09 100%);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-.loader-inner { text-align: center; }
-.loader-coin { font-size: 3rem; animation: coinSpin 0.8s ease infinite alternate; margin-bottom: 20px; }
-@keyframes coinSpin {
-  from { transform: rotateY(0deg) scale(1); }
-  to   { transform: rotateY(45deg) scale(1.2); }
+.vh {
+  --u: min(1cqw, 1.778cqh);
+  --vh-gold: #c9a24a;
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transform: translateY(calc(var(--u) * -2));
+  animation: vhCam 5s cubic-bezier(.4,0,.2,1) both;
 }
-.loader-bar {
-  width: 160px; height: 3px; background: rgba(255,255,255,0.1);
-  border-radius: 2px; overflow: hidden;
+@media (max-aspect-ratio: 1/1) { .vh { --u: 1.7cqw; } }
+.vh-symbox { perspective: calc(var(--u) * 90); margin-bottom: calc(var(--u) * 2.6); }
+.vh-sym {
+  display: block; width: calc(var(--u) * 19); height: calc(var(--u) * 19); opacity: 0;
+  animation: vhSym 1.8s 1s cubic-bezier(.22,.7,.2,1) both;
+  filter: drop-shadow(0 calc(var(--u) * 1.2) calc(var(--u) * 1.4) rgba(0,0,0,.65));
 }
-.loader-fill {
-  height: 100%; width: 0; background: var(--green-bright);
-  animation: loadFill 0.7s ease forwards;
+.vh-name {
+  font-family: 'Montserrat','Segoe UI',Helvetica,Arial,sans-serif; font-weight: 600;
+  font-size: calc(var(--u) * 4.6); letter-spacing: .06em; line-height: 1; white-space: nowrap;
+  opacity: 0; animation: vhFade 1.3s 2.5s ease-out both;
 }
-@keyframes loadFill { to { width: 100%; } }
+.vh-name span {
+  display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-size: 60% 100%, 100% 100%; background-repeat: no-repeat; background-position: -80% 0, 0 0;
+  animation: vhShine 1.3s ease-in-out both;
+}
+.vh-a { background-image: linear-gradient(100deg, transparent, rgba(255,255,255,.95), transparent), linear-gradient(#f6f1e4, #cfc7b2); animation-delay: 2.9s; }
+.vh-b { background-image: linear-gradient(100deg, transparent, rgba(255,244,200,.95), transparent), linear-gradient(#e2bf64, #a9802f); animation-delay: 3.1s; }
+.vh-rule {
+  margin-top: calc(var(--u) * 1.6); height: max(1px, calc(var(--u) * .1)); width: 0;
+  background: linear-gradient(90deg, transparent, var(--vh-gold), transparent);
+  opacity: 0; animation: vhRule 1.4s 3.1s ease-out both;
+}
+.vh-streak {
+  position: absolute; left: -20%; top: 42%; width: 140%; height: max(2px, .22cqw);
+  background: linear-gradient(90deg, transparent, rgba(201,162,74,.9) 50%, transparent);
+  box-shadow: 0 0 2cqw rgba(201,162,74,.4); opacity: 0;
+  transform: rotate(-9deg) translateX(-60%);
+  animation: vhStreak 1.9s .1s cubic-bezier(.5,0,.3,1) both;
+}
+.vh-grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.vh-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55)); }
+.vh-fadein { position: absolute; inset: 0; background: #000; pointer-events: none; animation: vhIn 1s ease-out both; }
+@keyframes vhCam { from { transform: translateY(calc(var(--u) * -2)) scale(1.12); } to { transform: translateY(calc(var(--u) * -2)) scale(1); } }
+@keyframes vhSym { 0% { opacity: 0; transform: rotateY(-70deg) scale(.92); } 50% { opacity: 1; } 100% { opacity: 1; transform: rotateY(0) scale(1); } }
+@keyframes vhFade { from { opacity: 0; transform: translateY(.8cqw); } to { opacity: 1; transform: none; } }
+@keyframes vhShine { from { background-position: -80% 0, 0 0; } to { background-position: 180% 0, 0 0; } }
+@keyframes vhRule { 0% { opacity: 0; width: 0; } 50% { opacity: 1; } 100% { opacity: .8; width: calc(var(--u) * 24); } }
+@keyframes vhStreak { 0% { opacity: 0; transform: rotate(-9deg) translateX(-60%); } 20% { opacity: 1; } 100% { opacity: 0; transform: rotate(-9deg) translateX(60%); } }
+@keyframes vhIn { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vh, .vh-streak, .vh-fadein { animation: none; } .vh-sym, .vh-name { animation: none; opacity: 1; } .vh-rule { animation: none; opacity: .8; width: calc(var(--u) * 24); } .vh-fadein { opacity: 0; } }
 
 /* ===========================
    NAVBAR
