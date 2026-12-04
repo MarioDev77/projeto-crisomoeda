@@ -1,7 +1,7 @@
 import { APP_FEATURES, LINKS } from '../data/content.js';
 import Icon from '../ui/Icon.jsx';
-import PhoneShowcase from './PhoneShowcase.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import PhoneInteractive from '../ui/PhoneInteractive.jsx';
 
 export default function AppSection() {
   return (
@@ -18,7 +18,10 @@ export default function AppSection() {
             <a className="btn btn-glass" href="#como-funciona">Conhecer o aplicativo</a>
           </div>
         </Reveal>
-        <Reveal><PhoneShowcase /></Reveal>
+        <Reveal className="phone-stage">
+          <PhoneInteractive />
+          <p className="caption">Tela inicial do CrisoApp</p>
+        </Reveal>
       </div>
     </section>
   );

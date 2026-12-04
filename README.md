@@ -10,9 +10,9 @@ frontend/
   public/              arquivos estáticos (img/, sitemap.xml, _redirects, verificação do Google)
   src/
     main.jsx · App.jsx
-    components/        Navbar, Hero, About, HowItWorks, Benefits, AppSection, AiSection, Impact, Contact, Footer
-    ui/                Icon, Reveal (animação ao rolar)
-    hooks/             useReveal, useActiveSection
+    components/        Navbar, Hero, About, HowItWorks, Benefits, AppSection, AiSection, Impact, Contact, Footer, CookieBanner
+    ui/                Icon, Reveal, CoinTilt, DraggableCoin, PhoneInteractive, TiltCard
+    hooks/             useReveal, useActiveSection, useSpotlight
     data/content.js    textos, listas e links (edite aqui o conteúdo)
     styles/style.css   design system (tokens, Expo Glass, seções, responsivo)
 ```

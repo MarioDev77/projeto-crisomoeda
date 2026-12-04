@@ -25,6 +25,10 @@ export default function Footer() {
       </div>
       <div className="wrap foot-bottom">
         <p>© 2026 CrisoMoeda · parte do ecossistema Crisoverde Digital. Todos os direitos reservados.</p>
+        <p className="foot-legal">
+          <a href="/politica-de-cookies.html">Política de cookies</a>
+          <button type="button" onClick={() => window.dispatchEvent(new Event('criso:cookies'))}>Gerenciar cookies</button>
+        </p>
         <p>Desenvolvido por <a href={LINKS.dev} {...ext}>MarioDev77</a></p>
       </div>
     </footer>

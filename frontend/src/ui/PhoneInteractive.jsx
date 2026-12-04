@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 /* Mapa de toques na tela do app (em % da altura da imagem). */
 const ZONES = [
   { y: [0, 12], title: 'CrisoMoeda', text: 'Seu painel de reciclagem em um só lugar.' },
-  { y: [20, 44], x: [60, 100], title: '🪙 +25 CrisoMoedas!', text: 'É assim que o saldo cresce a cada entrega confirmada.', burst: true },
+  { y: [20, 44], x: [60, 100], title: '🪙 Seu saldo', text: 'Cresce a cada entrega de reciclagem confirmada.', burst: true },
   { y: [36, 42], x: [0, 50], title: 'Ler QR Code', text: 'Aponte a câmera para o QR do ponto de coleta e receba suas moedas.' },
   { y: [36, 42], x: [50, 100], title: 'Ver recompensas', text: 'Troque suas CrisoMoedas por vales nas lojas parceiras.' },
   { y: [44, 61], title: 'Meta do mês', text: 'Acompanhe quantos kg você já reciclou neste mês.' },
@@ -70,8 +70,8 @@ export default function PhoneInteractive() {
     const up = (e) => {
       if (!drag) return;
       drag = false; scaleT = 1; el.classList.remove('grabbing'); kick();
-      el.releasePointerCapture?.(e.pointerId);
-      const isTap = moved < 7 && performance.now() - downT < 400;
+      try { el.releasePointerCapture?.(e.pointerId); } catch { /* já liberado */ }
+      const isTap = e.type === 'pointerup' && moved < 7 && performance.now() - downT < 400;
       if (isTap) {
         // toque/clique: pop-up conforme a região tocada na tela
         const img = p.querySelector('img.front');
@@ -102,13 +102,30 @@ export default function PhoneInteractive() {
       popTimer.current = window.setTimeout(() => setPop(null), 3200);
     };
 
+    // Segurança no celular: se o navegador assumir a rolagem ou perder o toque, o aparelho volta ao repouso.
+    const release = (e) => up(e || { type: 'pointercancel', pointerId: pid });
+    const onScroll = () => { if (drag) release(); };
     el.addEventListener('pointerdown', down);
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
+    el.addEventListener('lostpointercapture', release);
     el.addEventListener('pointerleave', leave);
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    window.addEventListener('touchend', release, { passive: true });
+    window.addEventListener('touchcancel', release, { passive: true });
+    window.addEventListener('blur', release);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf); clearTimeout(popTimer.current);
+      el.removeEventListener('lostpointercapture', release);
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
+      window.removeEventListener('touchend', release);
+      window.removeEventListener('touchcancel', release);
+      window.removeEventListener('blur', release);
+      window.removeEventListener('scroll', onScroll);
       el.removeEventListener('pointerdown', down);
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerup', up);

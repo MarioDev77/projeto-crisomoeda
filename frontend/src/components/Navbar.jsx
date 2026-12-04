@@ -13,7 +13,10 @@ export default function Navbar() {
 
   const movePill = () => {
     const a = refs.current[active];
-    if (a && window.innerWidth > 1020) setPill({ x: a.offsetLeft, w: a.offsetWidth, on: true });
+    if (a && window.innerWidth > 1020) {
+      const x = a.offsetLeft, w = a.offsetWidth;
+      setPill((p) => (p.x === x && p.w === w && p.on ? p : { x, w, on: true }));
+    }
   };
   useLayoutEffect(movePill, [active]);
   useEffect(() => {

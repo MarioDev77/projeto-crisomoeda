@@ -7,11 +7,13 @@ import AppSection from './components/AppSection.jsx';
 import AiSection from './components/AiSection.jsx';
 import Impact from './components/Impact.jsx';
 import Contact from './components/Contact.jsx';
-import useGlassLight from './hooks/useGlassLight.js';
 import Footer from './components/Footer.jsx';
+import CookieBanner from './components/CookieBanner.jsx';
+
+import useSpotlight from './hooks/useSpotlight.js';
 
 export default function App() {
-  useGlassLight();
+  useSpotlight();
   return (
     <>
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -20,6 +22,7 @@ export default function App() {
         <Hero /><About /><HowItWorks /><Benefits /><AppSection /><AiSection /><Impact /><Contact />
       </main>
       <Footer />
+      <CookieBanner />
     </>
   );
 }

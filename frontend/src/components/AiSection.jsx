@@ -1,16 +1,18 @@
 import { AI_CARDS, LINKS } from '../data/content.js';
 import Icon from '../ui/Icon.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import TiltCard from '../ui/TiltCard.jsx';
 
 export default function AiSection() {
   return (
     <section className="sec dark ia" id="ia">
       <div className="wrap app-grid rev">
-        <Reveal className="chat glass" aria-hidden="true">
-          <div className="chat-head"><img src="/img/criso-ai-icone.webp" alt="" width="40" height="40" /><span>Criso.AI</span></div>
-          <div className="bub me">O que posso reciclar em Crisópolis?</div>
-          <div className="bub bot"><span className="dots"><i /><i /><i /></span></div>
-          <p className="caption">Ilustração — a conversa real acontece na Criso IA</p>
+        <Reveal className="ai-shot">
+          <TiltCard className="glass">
+            <img src="/img/criso-ai-chat.webp" width="1400" height="788" loading="lazy" decoding="async" draggable="false"
+              alt="Tela de conversa da Criso.AI, assistente inteligente da Crisoverde Digital, com histórico de conversas e campo para digitar a mensagem" />
+          </TiltCard>
+          <p className="caption">Tela real da Criso.AI</p>
         </Reveal>
         <Reveal>
           <img className="ai-logo" src="/img/criso-ai-logo.webp" width="640" height="631" loading="lazy" decoding="async" alt="Criso.AI — Inteligência que transforma" />

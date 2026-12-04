@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { LINKS } from '../data/content.js';
 import Icon from '../ui/Icon.jsx';
+import CoinTilt from '../ui/CoinTilt.jsx';
+import DraggableCoin from '../ui/DraggableCoin.jsx';
 
 export default function Hero() {
   const visual = useRef(null);
@@ -23,9 +25,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="inicio">
-      {['c1', 'c2', 'c3'].map((c) => (
-        <img key={c} className={`coin ${c}`} src="/img/moeda-sm.webp" alt="" width="200" height="197" aria-hidden="true" decoding="async" />
-      ))}
+      {['c1', 'c2', 'c3'].map((c) => <DraggableCoin key={c} className={c} />)}
       <div className="wrap hero-grid">
         <div className="hero-text">
           <p className="chip glass">Crisópolis, Bahia · Projeto educacional</p>
@@ -37,9 +37,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-visual" ref={visual}>
-          <div className="medal glass">
-            <img src="/img/moeda.webp" alt="Moeda CrisoMoeda com símbolo da reciclagem" width="640" height="630" fetchPriority="high" />
-          </div>
+          <CoinTilt />
         </div>
       </div>
     </section>

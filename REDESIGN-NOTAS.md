@@ -51,3 +51,13 @@ Na versão React (build de produção, Chromium/Playwright, 1280px e 390px): zer
 3. "Conhecer o aplicativo" rola até "Como funciona" (não há página própria do app). Troque o `href` se existir uma.
 4. A fonte Bricolage só carrega com internet (fallback: Inter).
 5. Não testei em dispositivos reais nem no Safari/Firefox, só no Chromium.
+
+## Atualização: união com "crisomoeda-frontend-corrigido (6)"
+- **Base:** `crisomoeda (2)` (repositório e histórico git preservados). Trazido da versão corrigida: aviso de cookies com Aceitar/Recusar e "Gerenciar cookies" no rodapé, `politica-de-cookies.html` (LGPD, no sitemap), medição Vercel (Analytics + Speed Insights) só depois do aceite, hero com a logo Crisoverde em 3D, moedas arrastáveis, celular 3D com espessura e pop-ups por toque, card inclinável da Criso.AI com print real (`criso-ai-chat.webp`), efeitos de botão.
+- **Moedas sem fundo no celular:** removidos `filter: drop-shadow`/blur das moedas, do halo e do celular (no iOS/Safari geravam um quadrado escuro em volta). Os WebP das moedas foram limpos (pixels residuais fora da moeda viraram transparentes). Moedas menores no mobile (46/30/60 px; a maior some abaixo de 560 px).
+- **Celular não fica mais "fino":** o gesto de arrastar agora é liberado por `pointerup`, `pointercancel`, `lostpointercapture`, `touchend/touchcancel`, `blur` e rolagem da página; o aparelho sempre volta ao ângulo de repouso. Tamanho 270 → 210 → 180 → 150 px; cantos, moldura e câmera traseira proporcionais ao tamanho.
+- **Responsividade do projeto base** reaplicada por completo (breakpoints 1020/860/560/340): tipografia, botões 42 px, menu com rolagem, cards, ODS em linha, rodapé em coluna; aviso de cookies compacto no celular; sem "hover" preso em telas de toque.
+- Removidos (substituídos): `PhoneShowcase.jsx` e `useGlassLight.js`. O texto do pop-up "+25 CrisoMoedas" foi trocado por um sem valor inventado.
+
+### Testes (Chromium/Playwright)
+390, 320, 768 e 1440 px: zero rolagem horizontal; arrastar o celular no toque gira e volta ao repouso (também quando a página assume a rolagem); aceitar/recusar persiste após recarregar; "Gerenciar cookies" reabre o aviso; `/politica-de-cookies.html` responde 200. Não testei em iPhone/Safari reais.
