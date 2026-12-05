@@ -270,6 +270,7 @@ p{max-width:62ch} strong{font-weight:600}
   .ods .card{display:grid;grid-template-columns:52px 1fr;gap:0 .9rem;align-items:start}
   .ods .card img{width:52px;height:52px;grid-row:span 2;margin:0}
   .foot-bottom{flex-direction:column;font-size:.8rem}
+  .coin{background:transparent;box-shadow:none;filter:none;-webkit-filter:none}
   .c1{width:38px}.c2{width:26px}.c3{display:none}
   .glass{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
   .cookie{gap:.7rem;padding:.85rem .95rem;border-radius:18px}
