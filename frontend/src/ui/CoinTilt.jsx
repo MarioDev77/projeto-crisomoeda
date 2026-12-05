@@ -75,7 +75,13 @@ export default function CoinTilt() {
     <div className="coin-hero" ref={box} title="Arraste para girar ou toque para dar uma volta" role="button" tabIndex={0} aria-label="Emblema CrisoMoeda 3D. Arraste para girar ou pressione Enter para dar uma volta">
       <div className="coin-halo" aria-hidden="true" />
       <div className="coin-3d" ref={coin}>
-        <img src="/img/logo-emblema.webp" alt="Emblema CrisoMoeda" width="480" height="494" fetchPriority="high" draggable="false" />
+        <div className="coin-side" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, i) => (
+            <span key={i} style={{ transform: `translateZ(${-18 + i * 2.1}px)` }} />
+          ))}
+        </div>
+        <img className="coin-face coin-front" src="/img/logo-emblema.webp" alt="Emblema CrisoMoeda" width="480" height="494" fetchPriority="high" draggable="false" />
+        <img className="coin-face coin-back" src="/img/logo-emblema.webp" alt="" aria-hidden="true" width="480" height="494" draggable="false" />
       </div>
       <div className="coin-shadow" aria-hidden="true" />
     </div>
