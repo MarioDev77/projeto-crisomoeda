@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-/* Moeda 3D principal: inclina seguindo o cursor (ou o dedo) e gira ao clicar/tocar. */
+/* Emblema 3D: arraste para girar nos eixos X/Y e toque para uma volta completa. */
 export default function CoinTilt() {
   const box = useRef(null);
   const coin = useRef(null);
@@ -8,43 +8,71 @@ export default function CoinTilt() {
   useEffect(() => {
     const el = box.current, c = coin.current;
     if (!el || !c) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    let tx = 0, ty = 0, x = 0, y = 0, spin = 0, spinTarget = 0, raf = 0, active = false;
+    let rotX = 0, rotY = 0, startX = 0, startY = 0, startRotX = 0, startRotY = 0;
+    let pointerId = null, moved = false, suppressClick = false, raf = 0;
 
-    const loop = () => {
-      x += (tx - x) * 0.12; y += (ty - y) * 0.12; spin += (spinTarget - spin) * 0.08;
-      c.style.transform = `rotateX(${y}deg) rotateY(${x + spin}deg) scale(${active ? 1.05 : 1})`;
-      const busy = active || Math.abs(tx - x) > 0.02 || Math.abs(ty - y) > 0.02 || Math.abs(spinTarget - spin) > 0.05;
-      raf = busy ? requestAnimationFrame(loop) : 0;
+    const render = () => {
+      c.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      raf = 0;
     };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-
+    const update = () => { if (!raf) raf = requestAnimationFrame(render); };
+    const down = (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointerId = e.pointerId;
+      startX = e.clientX; startY = e.clientY;
+      startRotX = rotX; startRotY = rotY;
+      moved = false;
+      el.setPointerCapture?.(e.pointerId);
+    };
     const move = (e) => {
-      const r = el.getBoundingClientRect();
-      tx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 40;
-      ty = -((e.clientY - (r.top + r.height / 2)) / r.height) * 30;
-      tx = Math.max(-24, Math.min(24, tx)); ty = Math.max(-20, Math.min(20, ty));
-      active = true; kick();
+      if (e.pointerId !== pointerId) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      if (!moved) return;
+      rotY = startRotY + dx * 0.8;
+      rotX = Math.max(-179, Math.min(179, startRotX - dy * 0.8));
+      update();
     };
-    const leave = () => { tx = 0; ty = 0; active = false; kick(); };
-    const click = () => { spinTarget += 360; kick(); };
+    const up = (e) => {
+      if (e.pointerId !== pointerId) return;
+      pointerId = null;
+      if (moved) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 0);
+      }
+    };
+    const click = () => {
+      if (suppressClick) return;
+      rotY += 360;
+      update();
+    };
+    const keydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        rotY += 360;
+        update();
+      }
+    };
 
+    el.addEventListener('pointerdown', down);
     el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    el.addEventListener('pointerup', leave);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
     el.addEventListener('click', click);
+    el.addEventListener('keydown', keydown);
     return () => {
       cancelAnimationFrame(raf);
+      el.removeEventListener('pointerdown', down);
       el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
-      el.removeEventListener('pointerup', leave);
+      el.removeEventListener('pointerup', up);
+      el.removeEventListener('pointercancel', up);
       el.removeEventListener('click', click);
+      el.removeEventListener('keydown', keydown);
     };
   }, []);
 
   return (
-    <div className="coin-hero" ref={box} title="Passe o mouse ou toque na logo">
+    <div className="coin-hero" ref={box} title="Arraste para girar ou toque para dar uma volta" role="button" tabIndex={0} aria-label="Emblema CrisoMoeda 3D. Arraste para girar ou pressione Enter para dar uma volta">
       <div className="coin-halo" aria-hidden="true" />
       <div className="coin-3d" ref={coin}>
         <img src="/img/logo-emblema.webp" alt="Emblema CrisoMoeda" width="480" height="494" fetchPriority="high" draggable="false" />
