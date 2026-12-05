@@ -8,6 +8,13 @@ export default function CoinTilt() {
   useEffect(() => {
     const el = box.current, c = coin.current;
     if (!el || !c) return;
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      el.removeAttribute('role');
+      el.removeAttribute('tabindex');
+      el.setAttribute('aria-label', 'Emblema CrisoMoeda');
+      el.title = 'Emblema CrisoMoeda';
+      return;
+    }
     let rotX = 0, rotY = 0, startX = 0, startY = 0, startRotX = 0, startRotY = 0;
     let pointerId = null, moved = false, suppressClick = false, raf = 0;
 

@@ -236,7 +236,11 @@ p{max-width:62ch} strong{font-weight:600}
   .sec{padding-block:3.2rem}
   .hero{min-height:auto;padding:5.8rem 0 3rem}
   .hero-grid,.about,.app-grid,.app-grid.rev,.foot-grid{grid-template-columns:1fr;gap:1.8rem}
-  .hero-visual{order:-1}.coin-hero{width:min(58vw,250px)}
+  .hero-visual{order:-1}.coin-hero{width:min(58vw,250px);touch-action:pan-y;cursor:default}
+  .coin{display:none}
+  .coin-side,.coin-back,.coin-shadow{display:none}
+  .coin-3d{transform:none!important;transition:none;filter:none}
+  .coin-front{transform:none}
   .steps,.grid3,.mats{grid-template-columns:1fr 1fr}
   .phone-stage{order:2}.app-grid.rev .chat{order:2}
   .phone-wrap{--pr:34px;--pp:7px;width:min(52vw,210px)}
